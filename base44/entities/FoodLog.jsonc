@@ -1,0 +1,56 @@
+{
+  "name": "FoodLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "log_method": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "photo",
+        "voice"
+      ]
+    },
+    "foods": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "total_calories": {
+      "type": "number"
+    },
+    "total_protein_g": {
+      "type": "number"
+    },
+    "total_carbs_g": {
+      "type": "number"
+    },
+    "total_fats_g": {
+      "type": "number"
+    },
+    "time_logged": {
+      "type": "string"
+    },
+    "meal_type": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack",
+        "pre_workout",
+        "post_workout"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

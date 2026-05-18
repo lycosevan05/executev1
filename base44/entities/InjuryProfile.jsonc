@@ -1,0 +1,53 @@
+{
+  "name": "InjuryProfile",
+  "type": "object",
+  "properties": {
+    "body_area": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "mild_discomfort",
+        "moderate_pain",
+        "significant_pain",
+        "movement_limited"
+      ]
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "onset_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "exercises_to_avoid": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exercises_safe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin: plan_questionnaire, manual, onboarding"
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-text description of the injury or limitation as entered by the user"
+    }
+  },
+  "required": [
+    "body_area",
+    "severity"
+  ]
+}

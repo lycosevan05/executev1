@@ -1,0 +1,164 @@
+{
+  "name": "DailyLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "steps": {
+      "type": "number",
+      "default": 0
+    },
+    "steps_goal": {
+      "type": "number",
+      "default": 10000
+    },
+    "calories_consumed": {
+      "type": "number",
+      "default": 0
+    },
+    "calories_burned": {
+      "type": "number",
+      "default": 0
+    },
+    "water_liters": {
+      "type": "number",
+      "default": 0
+    },
+    "sleep_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "sleep_quality": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "mood": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "energy": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "recovery_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "weight_kg": {
+      "type": "number"
+    },
+    "workout_done": {
+      "type": "boolean",
+      "default": false
+    },
+    "workout_duration_min": {
+      "type": "number"
+    },
+    "workout_type": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "habits_completed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "protein_consumed_g": {
+      "type": "number",
+      "default": 0
+    },
+    "carbs_consumed_g": {
+      "type": "number",
+      "default": 0
+    },
+    "fats_consumed_g": {
+      "type": "number",
+      "default": 0
+    },
+    "meals_completed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of meal types the user has marked as eaten (e.g. breakfast, lunch, dinner, snack)"
+    },
+    "checklist_items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "checklist_completed_count": {
+      "type": "number",
+      "default": 0
+    },
+    "checklist_total_count": {
+      "type": "number",
+      "default": 0
+    },
+    "checklist_adherence_pct": {
+      "type": "number",
+      "default": 0
+    },
+    "plan_items_completed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin: plan_questionnaire_overview, plan_questionnaire_initial, my_week, manual"
+    },
+    "source_plan_id": {
+      "type": "string",
+      "description": "ID of the master AIPlan this daily log was projected from"
+    },
+    "generation_batch_id": {
+      "type": "string",
+      "description": "Unique batch ID linking all records from the same generation run"
+    },
+    "weekly_plan_id": {
+      "type": "string",
+      "description": "ID of the weekly AIPlan associated with this day"
+    },
+    "planned_workout_id": {
+      "type": "string",
+      "description": "ID of the WorkoutPlan record planned for this day"
+    },
+    "planned_meal_plan_id": {
+      "type": "string",
+      "description": "ID of the MealPlan record planned for this day"
+    },
+    "planned_recovery_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Recovery tasks projected from the weekly plan for this day"
+    },
+    "planned_checklist_items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Full checklist item definitions projected from the plan bundle"
+    },
+    "daily_plan_source": {
+      "type": "string",
+      "description": "Source of deterministic daily plan construction, e.g. deterministic_from_ai_plan"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

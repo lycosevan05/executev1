@@ -1,0 +1,28 @@
+{
+  "name": "UserPageLayout",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "page_key": {
+      "type": "string"
+    },
+    "widget_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hidden_widgets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "user_id",
+    "page_key"
+  ]
+}

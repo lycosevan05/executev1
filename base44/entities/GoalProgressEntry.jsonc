@@ -1,0 +1,43 @@
+{
+  "name": "GoalProgressEntry",
+  "type": "object",
+  "properties": {
+    "goal_id": {
+      "type": "string",
+      "description": "ID of the parent Goal"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "value": {
+      "type": "number"
+    },
+    "target_value_snapshot": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "daily_log",
+        "workout_log",
+        "food_log",
+        "readiness_checkin",
+        "system"
+      ],
+      "default": "manual"
+    },
+    "source_entity_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "goal_id",
+    "date",
+    "value"
+  ]
+}

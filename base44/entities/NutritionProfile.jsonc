@@ -1,0 +1,139 @@
+{
+  "name": "NutritionProfile",
+  "type": "object",
+  "properties": {
+    "primary_goal": {
+      "type": "string",
+      "enum": [
+        "fat_loss",
+        "muscle_gain",
+        "maintenance",
+        "recomposition",
+        "performance",
+        "general_health"
+      ]
+    },
+    "calorie_target": {
+      "type": "number",
+      "description": "User's manually set daily calorie target. Canonical source of truth for calorie goals."
+    },
+    "calorie_target_source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "ai_plan"
+      ],
+      "default": "ai_plan",
+      "description": "Whether the calorie_target was manually set by the user or derived from an AI plan."
+    },
+    "nutrition_targets_updated_at": {
+      "type": "string",
+      "description": "ISO timestamp of when the user last manually saved nutrition targets."
+    },
+    "protein_target_g": {
+      "type": "number"
+    },
+    "carbs_target_g": {
+      "type": "number"
+    },
+    "fats_target_g": {
+      "type": "number"
+    },
+    "meals_per_day": {
+      "type": "number",
+      "default": 3
+    },
+    "dietary_preference": {
+      "type": "string",
+      "enum": [
+        "none",
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "keto",
+        "paleo",
+        "gluten_free",
+        "dairy_free"
+      ]
+    },
+    "allergies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "disliked_foods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "liked_foods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "favorite_meals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "meal_feedback": {
+      "type": "object"
+    },
+    "cooking_style": {
+      "type": "string",
+      "enum": [
+        "quick_easy",
+        "meal_prep",
+        "balanced",
+        "gourmet"
+      ]
+    },
+    "budget_level": {
+      "type": "string",
+      "enum": [
+        "budget",
+        "moderate",
+        "premium"
+      ]
+    },
+    "activity_level": {
+      "type": "string",
+      "enum": [
+        "sedentary",
+        "lightly_active",
+        "moderately_active",
+        "very_active",
+        "athlete"
+      ]
+    },
+    "nutrition_struggles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Areas where the user struggles with nutrition"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-text additional nutrition notes"
+    },
+    "plan_type": {
+      "type": "string",
+      "description": "Type of plan requested: nutrition, both, daily_performance"
+    },
+    "updated_from_plan_questionnaire": {
+      "type": "boolean",
+      "default": false
+    },
+    "updated_from_starter_profile": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this profile was last updated from the starter personalization modal"
+    }
+  },
+  "required": []
+}

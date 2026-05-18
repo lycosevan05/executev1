@@ -1,0 +1,58 @@
+{
+  "name": "UserAIContext",
+  "type": "object",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "description": "The user's email or id"
+    },
+    "profileSummary": {
+      "type": "string",
+      "description": "Name, age, weight, height, fitness level"
+    },
+    "goalsSummary": {
+      "type": "string",
+      "description": "Active goals and priorities"
+    },
+    "fitnessSummary": {
+      "type": "string",
+      "description": "Workout preferences, experience, schedule, equipment"
+    },
+    "nutritionSummary": {
+      "type": "string",
+      "description": "Calorie/macro targets, dietary preferences, allergies, food preferences"
+    },
+    "injurySummary": {
+      "type": "string",
+      "description": "Active injuries and movement limitations"
+    },
+    "equipmentSummary": {
+      "type": "string",
+      "description": "Available training equipment"
+    },
+    "preferencesSummary": {
+      "type": "string",
+      "description": "Coaching style, food struggles, schedule preferences"
+    },
+    "recentWorkoutSummary": {
+      "type": "string",
+      "description": "Last 3-7 workout sessions summary"
+    },
+    "recentNutritionSummary": {
+      "type": "string",
+      "description": "Recent food logs and meal plan info"
+    },
+    "recentRecoverySummary": {
+      "type": "string",
+      "description": "Recent readiness check-ins, sleep, stress, soreness"
+    },
+    "lastUpdatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this context was last refreshed"
+    }
+  },
+  "required": [
+    "userId"
+  ]
+}

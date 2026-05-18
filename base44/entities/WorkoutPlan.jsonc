@@ -1,0 +1,101 @@
+{
+  "name": "WorkoutPlan",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "intensity": {
+      "type": "string"
+    },
+    "warmup": {
+      "type": "string"
+    },
+    "cooldown": {
+      "type": "string"
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "generated_by_ai": {
+      "type": "boolean",
+      "default": false
+    },
+    "readiness_score": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin: plan_questionnaire_overview, plan_questionnaire_initial, my_week, manual"
+    },
+    "split_name": {
+      "type": "string",
+      "description": "Name of the overall training split this workout belongs to"
+    },
+    "weekly_plan_id": {
+      "type": "string",
+      "description": "ID of the parent weekly AIPlan"
+    },
+    "source_plan_id": {
+      "type": "string",
+      "description": "ID of the master AIPlan this workout was projected from"
+    },
+    "generation_batch_id": {
+      "type": "string",
+      "description": "Unique batch ID linking all records from the same generation run"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "in_progress",
+        "completed",
+        "skipped"
+      ],
+      "default": "planned"
+    },
+    "focus": {
+      "type": "string"
+    },
+    "workout_summary": {
+      "type": "string"
+    },
+    "generation_status": {
+      "type": "string",
+      "description": "e.g. overview_ready, exercises_ready"
+    },
+    "modifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Exercise modifications for injuries or limitations"
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Safety guidance and injury reminders"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

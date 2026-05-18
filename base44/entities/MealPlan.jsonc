@@ -1,0 +1,73 @@
+{
+  "name": "MealPlan",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly"
+      ]
+    },
+    "total_calories": {
+      "type": "number"
+    },
+    "total_protein_g": {
+      "type": "number"
+    },
+    "total_carbs_g": {
+      "type": "number"
+    },
+    "total_fats_g": {
+      "type": "number"
+    },
+    "meals": {
+      "type": "object"
+    },
+    "generated_by_ai": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin: plan_questionnaire_overview, plan_questionnaire_initial, my_week, manual, ai_generated"
+    },
+    "weekly_plan_id": {
+      "type": "string",
+      "description": "ID of the parent weekly AIPlan"
+    },
+    "source_plan_id": {
+      "type": "string",
+      "description": "ID of the master AIPlan this meal plan was projected from"
+    },
+    "generation_batch_id": {
+      "type": "string",
+      "description": "Unique batch ID linking all records from the same generation run"
+    },
+    "generation_status": {
+      "type": "string",
+      "description": "e.g. ready, failed"
+    },
+    "grocery_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Grocery list for this day's meals"
+    },
+    "hydration_liters": {
+      "type": "number",
+      "description": "Daily hydration target in liters"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

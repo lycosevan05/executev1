@@ -1,0 +1,26 @@
+{
+  "name": "CustomChecklistItem",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "endsOn": {
+      "type": "string",
+      "format": "date"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "label"
+  ]
+}

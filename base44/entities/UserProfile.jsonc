@@ -1,0 +1,112 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string"
+    },
+    "age": {
+      "type": "number"
+    },
+    "weight_kg": {
+      "type": "number"
+    },
+    "height_cm": {
+      "type": "number"
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "other"
+      ],
+      "description": "User's biological sex for TDEE and calorie calculations"
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "step_goal_daily": {
+      "type": "number",
+      "default": 10000
+    },
+    "calorie_goal": {
+      "type": "number",
+      "description": "Manual calorie goal set by the user. Only used when calorie_goal_source is 'manual'."
+    },
+    "calorie_goal_source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "ai_plan",
+        "estimated"
+      ],
+      "description": "Source of the calorie goal: manual (user-set), ai_plan (from AI plan), or estimated (calculated)"
+    },
+    "sleep_goal_hours": {
+      "type": "number",
+      "default": 8
+    },
+    "water_goal_liters": {
+      "type": "number",
+      "default": 2.5
+    },
+    "fitness_level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "default": "intermediate"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "coaching_style": {
+      "type": "string",
+      "enum": [
+        "structured",
+        "flexible",
+        "balanced"
+      ],
+      "default": "balanced"
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    },
+    "plan_questionnaire_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user has completed the plan questionnaire at least once"
+    },
+    "plan_questionnaire_completed_at": {
+      "type": "string",
+      "description": "ISO timestamp of the last plan questionnaire completion"
+    },
+    "updated_from_plan_questionnaire": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this profile was last updated from the plan questionnaire"
+    },
+    "profile_setup_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user completed the starter personalization (non-AI)"
+    },
+    "profile_setup_completed_at": {
+      "type": "string",
+      "description": "ISO timestamp when starter personalization was completed"
+    },
+    "updated_from_starter_profile": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this profile was last updated from the starter personalization modal"
+    }
+  },
+  "required": []
+}

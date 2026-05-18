@@ -1,0 +1,137 @@
+{
+  "name": "WorkoutProfile",
+  "type": "object",
+  "properties": {
+    "primary_goal": {
+      "type": "string",
+      "enum": [
+        "muscle_gain",
+        "fat_loss",
+        "strength",
+        "endurance",
+        "general_fitness",
+        "sport_performance"
+      ]
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "workout_styles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session_duration_min": {
+      "type": "number",
+      "default": 50
+    },
+    "days_per_week": {
+      "type": "number",
+      "default": 4
+    },
+    "preferred_split": {
+      "type": "string",
+      "enum": [
+        "full_body",
+        "upper_lower",
+        "push_pull_legs",
+        "body_part",
+        "custom"
+      ]
+    },
+    "cardio_preference": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
+    "equipment_available": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "focus_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aggressiveness": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "balanced",
+        "hard"
+      ],
+      "description": "How aggressively the plan should push the user"
+    },
+    "plan_type": {
+      "type": "string",
+      "description": "Type of plan requested: workout, both, daily_performance"
+    },
+    "limitations_summary": {
+      "type": "string",
+      "description": "Free-text summary of physical limitations or injuries from questionnaire"
+    },
+    "desired_activity_level": {
+      "type": "string",
+      "description": "How active the user wants to be: light, moderate, high, full"
+    },
+    "current_activity_level": {
+      "type": "string",
+      "description": "User's current activity level: monthly, 2x_week, 4x_week, daily"
+    },
+    "updated_from_plan_questionnaire": {
+      "type": "boolean",
+      "default": false
+    },
+    "primary_sport": {
+      "type": "string",
+      "description": "User's primary sport or activity (from starter profile)"
+    },
+    "sport_position": {
+      "type": "string",
+      "description": "Sport position or role"
+    },
+    "current_training_frequency": {
+      "type": "string",
+      "enum": [
+        "never",
+        "1_2_days",
+        "3_4_days",
+        "5_plus"
+      ],
+      "description": "How often user currently trains (from starter profile)"
+    },
+    "training_location": {
+      "type": "string",
+      "enum": [
+        "gym",
+        "home",
+        "outdoors",
+        "mixed"
+      ],
+      "description": "Where user primarily trains"
+    },
+    "has_limitations": {
+      "type": "boolean",
+      "description": "Whether user has physical limitations or injuries"
+    },
+    "updated_from_starter_profile": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this profile was last updated from the starter personalization modal"
+    }
+  },
+  "required": []
+}

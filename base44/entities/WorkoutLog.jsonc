@@ -1,0 +1,103 @@
+{
+  "name": "WorkoutLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "workout_name": {
+      "type": "string"
+    },
+    "workout_plan_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "in_progress",
+        "completed",
+        "skipped"
+      ],
+      "default": "planned"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "timer_started_at": {
+      "type": "string"
+    },
+    "completed_at": {
+      "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "exercises_completed": {
+      "type": "number"
+    },
+    "sets_completed": {
+      "type": "number"
+    },
+    "reps_completed": {
+      "type": "number"
+    },
+    "weight_used": {
+      "type": "number"
+    },
+    "skipped_exercises": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "user_notes": {
+      "type": "string"
+    },
+    "session_rpe": {
+      "type": "number"
+    },
+    "exertion_level": {
+      "type": "string"
+    },
+    "estimated_calories_burned": {
+      "type": "number"
+    },
+    "post_workout_feeling": {
+      "type": "string"
+    },
+    "performance_rating": {
+      "type": "string"
+    },
+    "pain_flag": {
+      "type": "string"
+    },
+    "pain_notes": {
+      "type": "string"
+    },
+    "recovery_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exercise_logs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "performance_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

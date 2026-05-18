@@ -1,0 +1,140 @@
+{
+  "name": "Goal",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fitness",
+        "nutrition",
+        "sleep",
+        "mental",
+        "habit",
+        "body",
+        "performance"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "target_value": {
+      "type": "number"
+    },
+    "current_value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "paused"
+      ],
+      "default": "active"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium"
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "achieved": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "created_from_plan_questionnaire": {
+      "type": "boolean",
+      "default": false
+    },
+    "start_value": {
+      "type": "number"
+    },
+    "baseline_value": {
+      "type": "number"
+    },
+    "target_direction": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "maintain",
+        "complete_count"
+      ],
+      "default": "increase"
+    },
+    "target_mode": {
+      "type": "string",
+      "enum": [
+        "absolute",
+        "delta",
+        "recurring"
+      ],
+      "default": "absolute"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "metric_source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "daily_log",
+        "workout_log",
+        "food_log",
+        "readiness_checkin"
+      ],
+      "default": "manual"
+    },
+    "metric_field": {
+      "type": "string"
+    },
+    "cadence": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "one_time"
+      ],
+      "default": "one_time"
+    },
+    "trend_window_days": {
+      "type": "number",
+      "default": 30
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

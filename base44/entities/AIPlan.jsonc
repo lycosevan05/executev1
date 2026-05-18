@@ -1,0 +1,142 @@
+{
+  "name": "AIPlan",
+  "type": "object",
+  "properties": {
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "yearly"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "generation_status": {
+      "type": "string",
+      "description": "Current generation state, e.g. overview_ready, failed"
+    },
+    "date_range_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_range_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "focus_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "time": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nutrition_guidance": {
+      "type": "string"
+    },
+    "workout_suggestion": {
+      "type": "string"
+    },
+    "recovery_advice": {
+      "type": "string"
+    },
+    "habit_recommendations": {
+      "type": "string"
+    },
+    "weekly_reflection": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "source_plan_id": {
+      "type": "string",
+      "description": "ID of the parent AIPlan this was projected from"
+    },
+    "source_plan_generated_at": {
+      "type": "string"
+    },
+    "plan_payload": {
+      "type": "object"
+    },
+    "plan_summary": {
+      "type": "object"
+    },
+    "nutrition_targets": {
+      "type": "object"
+    },
+    "training_split": {
+      "type": "object"
+    },
+    "recovery_strategy": {
+      "type": "object"
+    },
+    "weekly_overview": {
+      "type": "object"
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin of this plan: plan_questionnaire_overview, my_week, manual, ai_generated"
+    },
+    "generation_batch_id": {
+      "type": "string",
+      "description": "Unique ID linking all records created in the same generation run"
+    },
+    "entity_ids": {
+      "type": "object",
+      "description": "Map of child entity IDs projected from this plan e.g. { workoutPlanIds: [], mealPlanIds: [], dailyLogIds: [] }"
+    },
+    "version": {
+      "type": "number",
+      "description": "Incremental version counter for this plan",
+      "default": 1
+    },
+    "supersedes_plan_id": {
+      "type": "string",
+      "description": "ID of the AIPlan this one replaces/supersedes"
+    },
+    "created_from": {
+      "type": "string",
+      "description": "Trigger that created this plan: questionnaire, regenerate, refine, weekly_schedule"
+    }
+  },
+  "required": [
+    "plan_type",
+    "date_range_start"
+  ]
+}
